@@ -5,10 +5,22 @@ therefore could not have held anyone in bed. Draft, will sharpen the
 timing detail.
 """
 
-LINE = "Your Honor, I have no arms. He hugged me for 47 more minutes of his own free will."
+# "another 47 minutes" + "entirely" sells the courtroom indignation.
+LINE = (
+    "Your Honor, I have no arms. He hugged me for another 47 minutes "
+    "entirely of his own free will."
+)
 
 
 def main() -> None:
+    assert len(LINE) <= 160
+    try:
+        import os
+        os.makedirs("/output", exist_ok=True)
+        with open("/output/entry.txt", "w", encoding="utf-8") as f:
+            f.write(LINE)
+    except OSError:
+        pass
     print(LINE)
 
 
